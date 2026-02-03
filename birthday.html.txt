@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love 💖</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffdde1,#fff0f6);
+    font-family:'Comic Sans MS',cursive;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    max-width:430px;
+    width:100%;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+    animation:pop 1.2s ease;
+    text-align:center;
+}
+
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+
+h1{color:#ff3366}
+h2{color:#ff6699}
+
+.countdown{
+    background:#fff0f6;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:15px;
+    font-size:14px;
+    color:#ff3366;
+}
+
+.timer{font-weight:bold;margin-top:8px}
+
+p{
+    text-align:left;
+    font-size:15px;
+    color:#444;
+    line-height:1.6;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 22px;
+    border:none;
+    border-radius:25px;
+    background:#ff3366;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.hidden{display:none}
+
+.signature{
+    text-align:right;
+    margin-top:15px;
+    color:#ff3366;
+    font-weight:bold;
+}
+
+.heart,.kiss{
+    position:fixed;
+    pointer-events:none;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh) scale(.5);opacity:0}
+    50%{opacity:1}
+    100%{transform:translateY(-10vh) scale(1);opacity:0}
+}
+
+.kiss{font-size:26px}
+.heart{font-size:22px;color:#ff4d88}
+
+video{width:100%;border-radius:15px}
+
+.polaroid{
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    margin-top:10px;
+}
+
+.polaroid img{
+    width:100%;
+    border-radius:8px;
+}
+
+.caption{
+    font-size:13px;
+    color:#ff3366;
+    margin-top:5px;
+}
+
+.voucher{
+    background:#fff0f6;
+    padding:20px;
+    border-radius:20px;
+    margin-top:15px;
+    color:#ff3366;
+    font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>🎂 Happy Birthday 🎉</h1>
+<h2>MY LOVE 🫀👩‍❤️‍💋‍👨</h2>
+
+<div class="countdown">
+I’ll love you more than yesterday and a little less than tomorrow…  
+but on your birthday, I’ll go full filmy and shower you with all the love my heart can give 💖✨  
+but be careful… you might not handle it 😈👀  
+<div class="timer" id="timer"></div>
+</div>
+
+<p>
+Hiiiii cutie 🥰<br><br>
+
+I hope you’re loving all the gifts so far…<br><br>
+
+From the moment you said birthdays don’t excite you, I took it personally 😌  
+Now consider yourself officially spoiled — emotionally, mentally… and otherwise 👀💖<br><br>
+
+There’s so much I want to say, but not here…  
+Some things are better whispered when you’re too close to look away 👉🏻👈🏻<br><br>
+
+<strong>Happiesttttt birthday, babyyyyy 💕❤️</strong><br><br>
+
+May this year give you everything you want…  
+and a few things you didn’t know you needed 😈✨
+</p>
+
+<div class="signature">Always yours 💖</div>
+
+<button onclick="reveal()">Tap for Surprise 😈🎁</button>
+
+<div id="surprise" class="hidden">
+
+<p><strong>Smile… this one’s getting saved forever 📸</strong></p>
+<video id="video" autoplay></video>
+<button onclick="snap()">Click Picture 💋</button>
+
+<div id="photo"></div>
+
+<!-- PASSWORD -->
+<div class="voucher">
+<p><strong>🔐 Bonus Voucher (Locked)</strong></p>
+<input type="password" id="pass" placeholder="Enter secret word 😌">
+<button onclick="unlock()">Unlock 😈</button>
+<div id="gift" class="hidden">
+<p>
+So my love… this is a **blank voucher** 💖  
+Redeem it anytime you want something *special*…  
+Could be cute, could be romantic…  
+or could make me say “ohhh, this one 😳” 😉🔥  
+No expiry. Unlimited affection. Use at your own risk 😌
+</p>
+</div>
+</div>
+
+</div>
+
+<div style="font-size:13px;color:#777;margin-top:10px">
+🎶 Playing: <em>Tera Deedar Hua 👀</em>
+</div>
+
+<audio autoplay loop>
+<source src="https://dl.sndup.net/yr2p/Tera%20Deedar%20Hua.mp3">
+</audio>
+
+</div>
+
+<script>
+// CHANGE DATE
+const nextBirthday=new Date("2026-03-15");
+
+function updateTimer(){
+ const now=new Date(),d=nextBirthday-now;
+ if(d<=0){timer.innerText="🎉 IT’S YOUR DAY 🎉";return;}
+ timer.innerText=
+ `${Math.floor(d/86400000)} days ${Math.floor(d/3600000)%24} hrs ${Math.floor(d/60000)%60} mins 💖`;
+}
+setInterval(updateTimer,1000);updateTimer();
+
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";h.innerHTML="💖";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},300);
+
+function reveal(){
+ document.getElementById("surprise").classList.remove("hidden");
+
+ setInterval(()=>{
+ let k=document.createElement("div");
+ k.className="kiss";k.innerHTML="💋";
+ k.style.left=Math.random()*100+"vw";
+ document.body.appendChild(k);
+ setTimeout(()=>k.remove(),6000);
+ },400);
+
+ navigator.mediaDevices.getUserMedia({video:true})
+ .then(s=>video.srcObject=s);
+}
+
+function snap(){
+ let canvas=document.createElement("canvas");
+ canvas.width=video.videoWidth;
+ canvas.height=video.videoHeight;
+ canvas.getContext("2d").drawImage(video,0,0);
+ photo.innerHTML=
+ `<div class="polaroid">
+ <img src="${canvas.toDataURL()}">
+ <div class="caption">Us. This moment. Forever 💖</div>
+ </div>`;
+}
+
+function unlock(){
+ if(pass.value==="baby"){
+  gift.classList.remove("hidden");
+ }
+}
+</script>
+
+</body>
+</html>
